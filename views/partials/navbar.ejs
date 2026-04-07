@@ -1,0 +1,22 @@
+<nav class="navbar navbar-dark bg-dark px-3">
+    <a class="navbar-brand text-white" href="/">HelpDesk</a>
+
+    <div>
+
+        <!-- USER -->
+        <% if (role !== "admin") { %>
+            <a href="/dashboard" class="btn btn-light btn-sm">Dashboard</a>
+            <a href="/tickets" class="btn btn-light btn-sm">My Tickets</a>
+            <a href="/create-ticket" class="btn btn-success btn-sm">Create Ticket</a>
+        <% } %>
+
+        <!-- ADMIN -->
+        <% if (role === "admin") { %>
+            <a href="/admin" class="btn btn-warning btn-sm">Admin Panel</a>
+        <% } %>
+
+        <!-- Logout -->
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+
+    </div>
+</nav>
